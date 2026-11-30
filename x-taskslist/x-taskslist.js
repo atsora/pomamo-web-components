@@ -182,6 +182,29 @@ import * as pulseService from 'pulseService';
     }
 
     /**
+     * Load context, entered by start() (new machine, group or page selection)
+     * but not by the polling (Normal) nor by Reload (taskCompleted): remove
+     * the tasks of the previous machines, so that only the loader is displayed
+     * until the tasks of the new ones are received
+     *
+     * @param {string} context
+     */
+    enterContext(context) {
+      if (context == 'Load') {
+        this._clearTasks();
+      }
+      return super.enterContext(context);
+    }
+
+    /** Remove the displayed tasks */
+    _clearTasks() {
+      if (this._tasksList) {
+        this._tasksList.innerHTML = '';
+      }
+      this._taskElements = {};
+    }
+
+    /**
      * Apply the machine id published on `machine-context` to the `machine-id`
      * attribute (triggers re-validation + refresh via attributeChanged).
      *
