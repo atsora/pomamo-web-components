@@ -382,14 +382,14 @@ import 'x-savescrapreason/x-savescrapreason';
       }
 
       // OperationDTO of the web service: Display (Name in older versions)
-      let operationDisplay = (data.OperationSlot && data.OperationSlot.Operation)
+      // A period with no operation (OperationSlot without Operation): its parts can't be declared
+      let hasOperation = !!(data.OperationSlot && data.OperationSlot.Operation);
+      let operationDisplay = hasOperation
         ? (data.OperationSlot.Operation.Display || data.OperationSlot.Operation.Name)
-        : undefined;
-      if (operationDisplay !== undefined) {
-        let operationName = this.element.querySelector('.operation-name');
-        if (operationName) {
-          operationName.innerHTML = operationDisplay;
-        }
+        : this.getTranslation('noOperation', 'No operation');
+      let operationName = this.element.querySelector('.operation-name');
+      if (operationName) {
+        operationName.innerHTML = operationDisplay;
       }
       if (data.OperationSlot !== undefined && data.OperationSlot.Range !== undefined) {
         this._operationRange = pulseRange.createDateRangeFromString(data.OperationSlot.Range);
@@ -399,7 +399,7 @@ import 'x-savescrapreason/x-savescrapreason';
       // is not after the previous report yet). Range: the cycles, for the display
       // (empty when there is no completed cycle to declare: the extended range is displayed instead)
       this._dateRange = data.ExtendedRange ? pulseRange.createDateRangeFromString(data.ExtendedRange) : undefined;
-      if (this._dateRange && this._dateRange.upper) {
+      if (hasOperation && this._dateRange && this._dateRange.upper) {
         this.savescrapreason.setAttribute('range', pulseUtility.convertDateRangeForWebService(this._dateRange));
       }
       else {
@@ -410,6 +410,14 @@ import 'x-savescrapreason/x-savescrapreason';
         let displayedRange = data.Range || data.ExtendedRange;
         rangeDisplay.innerHTML = displayedRange ? pulseUtility.displayDateRange(displayedRange) : '';
       }
+
+      // No previous period before a period with no start (no operation before it)
+      const setPrevVisibility = (selector, range) => {
+        let prev = this.element.querySelector(selector).querySelector('.btn-prev');
+        prev.style.visibility = (range && range.lower) ? 'visible' : 'hidden';
+      };
+      setPrevVisibility('.range-content', this._dateRange);
+      setPrevVisibility('.operation-content', this._operationRange);
 
       let btn = this.element.querySelector('.range-content').querySelector('.btn-next');
       if (data.Current !== undefined && data.Current) {

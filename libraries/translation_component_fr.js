@@ -370,6 +370,7 @@ ATSORA_LOCALE_COMPONENT_CATALOG.fr = {
     scrapcount: 'Nombre de rebuts : ',
     unproducedcount: 'Pièces non-produites : ',
     setupcount: 'Pièces de réglage : ',
+    noOperation: "Pas d'opération",
   },
   scrapstatus: {
     shiftscrap: 'Rebuts d\'équipe',

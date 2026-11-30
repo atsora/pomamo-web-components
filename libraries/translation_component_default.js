@@ -458,6 +458,7 @@ ATSORA_LOCALE_COMPONENT_CATALOG.default = {
     scrapcount: 'Scrap count: ',
     unproducedcount: 'Unproduced count: ',
     setupcount: 'Set-up parts: ',
+    noOperation: 'No operation',
   },
   scrapstatus: {
     shiftscrap: 'Shift scrap',
@@ -991,6 +992,7 @@ ATSORA_LOCALE_COMPONENT_CATALOG.fr = {
     scrapcount: 'Nombre de rebuts : ',
     unproducedcount: 'Pièces non-produites : ',
     setupcount: 'Pièces de réglage : ',
+    noOperation: "Pas d'opération",
   },
   scrapstatus: {
     shiftscrap: 'Rebuts d\'équipe',
@@ -1523,6 +1525,7 @@ ATSORA_LOCALE_COMPONENT_CATALOG.de = {
     scrapcount: 'Ausschussanzahl: ',
     unproducedcount: 'Nicht produzierte Teile: ',
     setupcount: 'Einrichtteile: ',
+    noOperation: 'Kein Vorgang',
   },
   scrapstatus: {
     shiftscrap: 'Schichtausschuss',
@@ -2055,6 +2058,7 @@ ATSORA_LOCALE_COMPONENT_CATALOG.ja = {
     scrapcount: '不良数：',
     unproducedcount: '未生産数：',
     setupcount: '段取り品数：',
+    noOperation: '工程なし',
   },
   scrapstatus: {
     shiftscrap: 'シフトの不良',
