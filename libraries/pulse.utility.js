@@ -1405,9 +1405,15 @@ export function fadeOut (el, duration) {
   if (duration == null) duration = 400;
   el.style.transition = 'opacity ' + duration + 'ms';
   el.style.opacity = '0';
+  // A later fadeIn / fadeOut replaces the token: this fade-out must not hide
+  // the element any more (e.g. popup re-opened before the end of its fade-out)
+  let token = {};
+  el._pulseFadeToken = token;
   let onEnd = function () {
-    el.style.display = 'none';
     el.removeEventListener('transitionend', onEnd);
+    if (el._pulseFadeToken === token) {
+      el.style.display = 'none';
+    }
   };
   el.addEventListener('transitionend', onEnd);
   // Safety: if the element isn't laid out (no transition fires), force-end after duration
@@ -1424,6 +1430,7 @@ export function fadeOut (el, duration) {
 export function fadeIn (el, duration) {
   if (el == null) return;
   if (duration == null) duration = 400;
+  el._pulseFadeToken = {}; // Cancel a pending fadeOut
   el.style.display = '';
   el.style.opacity = '0';
   el.style.transition = 'opacity ' + duration + 'ms';

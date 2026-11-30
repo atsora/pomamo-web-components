@@ -8,3 +8,4 @@ import 'x-detailedreasonat/x-detailedreasonat';
 import * as pulseConfig from 'pulseConfig';
 pulseConfig.setGlobal('path', 'http://localhost:8082/');
 import '@atsora/pomamo-web-service-simulation/scripts/ReasonOnlySlots';
+import '@atsora/pomamo-web-service-simulation/scripts/ReasonAllAt'; // '+' button -> x-reasonsubdetails
