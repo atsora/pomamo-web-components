@@ -170,7 +170,9 @@ import * as eventBus from 'eventBus';
    * `thresholdredoee`. The `thresholdsupdated` config change redraws the gauge.
    *
    * @element x-oeegauge
-   * @attr {string}  machine-id      (required) machine or group id (sent as GroupId)
+   * @attr {string}  machine-id      machine or group id (sent as GroupId), required if no group
+   * @attr {string}  group           group id, used when machine-id is not set (tiles of the
+   *                                 sub-groups of x-groupsingroup, which only get a group attribute)
    * @attr {string}  oee-type        `oee` (default), `ooe` or `teep`
    * @attr {string}  machine-context event-bus context for `machineIdChangeSignal`
    * @attr {string}  period-context  event-bus context for `dateTimeRangeChangeEvent`
@@ -213,6 +215,7 @@ import * as eventBus from 'eventBus';
       super.attributeChangedWhenConnectedOnce(attr, oldVal, newVal);
       switch (attr) {
         case 'machine-id':
+        case 'group':
           this.start();
           break;
         case 'oee-type':
@@ -323,8 +326,7 @@ import * as eventBus from 'eventBus';
     }
 
     validateParameters () {
-      // machine-id: a machine id or a group id (string ids such as D1 are valid groups)
-      if (!this.element.getAttribute('machine-id')) {
+      if (!this._getGroupId()) {
         this.setError(this.getTranslation('error.selectMachine', 'Please select a machine'));
         return;
       }
@@ -350,12 +352,21 @@ import * as eventBus from 'eventBus';
       return 1000 * Number(this.getConfigOrAttribute('refreshingRate.currentRefreshSeconds', 10));
     }
 
+    /**
+     * Machine or group id sent as GroupId: machine-id, else group
+     * (a machine id or a group id; string ids such as D1 are valid groups)
+     * @returns {string}
+     */
+    _getGroupId () {
+      return this.element.getAttribute('machine-id') || this.element.getAttribute('group');
+    }
+
     getShortUrl () {
       let range = 'CurrentShift';
       if (!this.element.hasAttribute('current-shift') && (this._range != undefined)) {
         range = pulseUtility.convertDateRangeForWebService(this._range);
       }
-      return 'Oee/?GroupId=' + encodeURIComponent(this.element.getAttribute('machine-id'))
+      return 'Oee/?GroupId=' + encodeURIComponent(this._getGroupId())
         + '&OeeType=' + this.oeeType.toUpperCase()
         + '&Range=' + range;
     }
@@ -537,5 +548,5 @@ import * as eventBus from 'eventBus';
     }
   }
 
-  pulseComponent.registerElement('x-oeegauge', OeeGaugeComponent, ['machine-id', 'oee-type', 'machine-context', 'period-context', 'current-shift']);
+  pulseComponent.registerElement('x-oeegauge', OeeGaugeComponent, ['machine-id', 'group', 'oee-type', 'machine-context', 'period-context', 'current-shift']);
 })();
