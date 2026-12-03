@@ -105,7 +105,8 @@ x-savescrapreason {
                             justify-content: center;
                             gap: 0.4em;
 
-                            // + / - buttons: large touch targets for a tablet, they share the width of the box
+                            // + / - : large touch targets for a tablet, they share the width of the box,
+                            // with no frame (only the icon is visible, highlighted on hover / tap)
                             i {
                                 flex: 1 1 0;
                                 min-width: 2.5em;
@@ -114,11 +115,9 @@ x-savescrapreason {
                                 align-items: center;
                                 justify-content: center;
                                 box-sizing: border-box;
-                                font-size: 1.2em;
+                                font-size: 1em;
                                 cursor: pointer;
-                                border: 1px solid @color_window_border;
                                 border-radius: @border_radius_small;
-                                background-color: @box_color;
                                 color: @color_text;
                                 // No double-tap zoom delay, no text selection on repeated taps
                                 touch-action: manipulation;

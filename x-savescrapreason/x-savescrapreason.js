@@ -186,7 +186,8 @@ import 'x-machinedisplay/x-machinedisplay';
       if (!validCountInput) { // Reasons not received yet
         return;
       }
-      let postData = { 'Range': range, 'ValidCount': validCountInput.value };
+      // The service expects integers: the value of an input is a string
+      let postData = { 'Range': range, 'ValidCount': parseInt(validCountInput.value) || 0 };
       if (details) postData.Details = details;
 
       this.element.querySelectorAll('.savescrapreason-cell-box').forEach((box) => {
@@ -195,7 +196,7 @@ import 'x-machinedisplay/x-machinedisplay';
         if (box.hasAttribute('reason-id')) {
           if (count > 0) {
             reasons.push({
-              'Id': box.getAttribute('reason-id'),
+              'Id': Number(box.getAttribute('reason-id')),
               'Number': count
             });
           }
