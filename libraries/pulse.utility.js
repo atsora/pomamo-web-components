@@ -1321,7 +1321,8 @@ export function addToolTip (target, text) {
       // CSS-driven fade-in: start hidden, then animate to visible on next frame
       p.style.opacity = '0';
       p.style.transition = 'opacity 0.4s';
-      document.body.appendChild(p);
+      // In a modal <dialog> (top layer), a tooltip in <body> would be behind it
+      (this.closest('dialog') || document.body).appendChild(p);
       requestAnimationFrame(() => { p.style.opacity = '1'; });
     });
 
@@ -1333,23 +1334,27 @@ export function addToolTip (target, text) {
     el.addEventListener('mousemove', function (e) {
       let tooltipEl = document.querySelector('.mastertooltip');
       if (tooltipEl == null) return;
+      // The tooltip is positioned in the page, or in its dialog, which covers the viewport
+      let inDialog = (tooltipEl.closest('dialog') != null);
+      let x = inDialog ? e.clientX : e.pageX;
+      let y = inDialog ? e.clientY : e.pageY;
       let winWidth = window.innerWidth;
       let winHeight = window.innerHeight;
 
       // X
-      if (e.pageX <= winWidth / 2) {
-        tooltipEl.style.left = (e.pageX + 20) + 'px';
+      if (x <= winWidth / 2) {
+        tooltipEl.style.left = (x + 20) + 'px';
       }
       else {
-        tooltipEl.style.left = (e.pageX - 20 - tooltipEl.offsetWidth) + 'px';
+        tooltipEl.style.left = (x - 20 - tooltipEl.offsetWidth) + 'px';
       }
 
       // Y
-      if (e.pageY + tooltipEl.offsetHeight + 10 <= winHeight) {
-        tooltipEl.style.top = (e.pageY + 10) + 'px';
+      if (y + tooltipEl.offsetHeight + 10 <= winHeight) {
+        tooltipEl.style.top = (y + 10) + 'px';
       }
       else {
-        tooltipEl.style.top = (e.pageY - 10 - tooltipEl.offsetHeight) + 'px';
+        tooltipEl.style.top = (y - 10 - tooltipEl.offsetHeight) + 'px';
       }
     });
   }
