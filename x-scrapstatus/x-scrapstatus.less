@@ -65,14 +65,19 @@ x-scrapstatus {
         }
     }
 
-    // No count yet (machine not known, or first answer not received):
-    // animated dots instead of a number, inactive button
-    &.scrapstatus-pending {
+    // No count yet, or a declaration was just saved and its new count is not known:
+    // animated dots instead of a number
+    &.scrapstatus-pending,
+    &.scrapstatus-reloading {
         .scrapstatus-value::after {
             content: '···';
             animation: scrapstatus-pending-blink 1.2s ease-in-out infinite;
         }
+    }
 
+    // No count yet (machine not known, or first answer not received):
+    // inactive button
+    &.scrapstatus-pending {
         .scrapstatus-button-content {
             opacity: 0.5;
             cursor: default;

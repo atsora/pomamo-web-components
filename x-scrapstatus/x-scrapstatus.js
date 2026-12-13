@@ -23,6 +23,10 @@ import 'x-scrapclassification/x-scrapclassification';
 
 (function () {
 
+  // Maximum time to wait for the analysis of a scrap declaration, in ms:
+  // the count is then requested again anyway
+  const DECLARATION_TIMEOUT = 60000;
+
   /**
    * `<x-scrapstatus>` — current-shift scrap count and "Scrap Declaration"
    * button for one machine.
@@ -39,6 +43,13 @@ import 'x-scrapclassification/x-scrapclassification';
    * current period, the latest cycles) tells whether a cycle completed since
    * the last declaration (`FullCycleCount` > 0): the button is then
    * highlighted (class `scrapstatus-todo`), else it stays neutral.
+   *
+   * When a declaration is saved for the machine (`scrapDeclarationEvent` of
+   * x-savescrapreason), the component switches to the `Reload` context: the
+   * count is replaced by the loading dots at once. The new count is known only
+   * once the analysis has processed the declaration: it is requested at the end
+   * of its revision (`modificationEvent` with no pending modification), or after
+   * `DECLARATION_TIMEOUT`.
    *
    * @element x-scrapstatus
    * @attr {number} machine-id      (required) machine id
@@ -63,6 +74,10 @@ import 'x-scrapclassification/x-scrapclassification';
             // A request Scrap/At/Get is running (no second one meanwhile)
             self._newCyclesRequestRunning = false;
 
+            // Revisions of the saved declarations that the analysis has not processed yet
+            self._pendingRevisions = new Set();
+            self._declarationTimeoutId = null;
+
             return self;
         }
 
@@ -77,6 +92,7 @@ import 'x-scrapclassification/x-scrapclassification';
             super.attributeChangedWhenConnectedOnce(attr, oldVal, newVal);
             switch (attr) {
                 case 'machine-id':
+                    this._clearPendingRevisions(); // Declarations of the previous machine
                     this._setPending(); // The count of the previous machine is not valid any more
                     this.start();
                     break;
@@ -134,6 +150,12 @@ import 'x-scrapclassification/x-scrapclassification';
                     this.element.getAttribute('machine-context'),
                     this.onMachineIdChange.bind(this));
             }
+            eventBus.EventBus.removeEventListenerBySignal(this, 'scrapDeclarationEvent');
+            eventBus.EventBus.addGlobalEventListener(this,
+                'scrapDeclarationEvent', this.onScrapDeclaration.bind(this));
+            eventBus.EventBus.removeEventListenerBySignal(this, 'modificationEvent');
+            eventBus.EventBus.addGlobalEventListener(this,
+                'modificationEvent', this.onModificationEvent.bind(this));
 
             this.switchToNextContext();
             return;
@@ -183,6 +205,7 @@ import 'x-scrapclassification/x-scrapclassification';
             if (this._scrapValueSpan) {
                 this._scrapValueSpan.innerHTML = '';
             }
+            this.element.classList.remove('scrapstatus-reloading');
             this.element.classList.add('scrapstatus-pending');
             this.element.classList.remove('scrapstatus-todo'); // Not known for this machine yet
         }
@@ -200,16 +223,49 @@ import 'x-scrapclassification/x-scrapclassification';
          * @param {number|string} value
          */
         _setValue(value) {
-            this.element.classList.remove('scrapstatus-pending');
+            this.element.classList.remove('scrapstatus-pending', 'scrapstatus-reloading');
             if (this._scrapValueSpan) {
                 this._scrapValueSpan.innerHTML = value;
             }
         }
 
         /**
+         * Entering the Reload context: the count is not valid any more, the value
+         * shows the loading animation. The button remains active, contrary to
+         * _setPending: the machine is known, another declaration is possible.
+         */
+        beforeReload() {
+            if (this._scrapValueSpan) {
+                this._scrapValueSpan.innerHTML = '';
+            }
+            this.element.classList.add('scrapstatus-reloading');
+        }
+
+        /**
+         * No request in the Reload context while a declaration is not processed yet:
+         * the web service would still return the previous count
+         *
+         * @returns {boolean} true to skip the request
+         */
+        _runAlternateGetData() {
+            return (this.stateContext === 'Reload') && (this._pendingRevisions.size > 0);
+        }
+
+        /**
+         * Do not wait for any declaration any more
+         */
+        _clearPendingRevisions() {
+            this._pendingRevisions.clear();
+            clearTimeout(this._declarationTimeoutId);
+            this._declarationTimeoutId = null;
+        }
+
+        /**
          * Clear initialization
          */
         clearInitialization() {
+            this._clearPendingRevisions();
+
             this.element.innerHTML = '';
 
             this._messageSpan = undefined;
@@ -325,6 +381,44 @@ import 'x-scrapclassification/x-scrapclassification';
          */
         onScrapDeclarationClosed() {
             this._checkNewCycles();
+        }
+
+        /**
+         * Event bus callback triggered when a scrap declaration is saved:
+         * loading at once, until the analysis has processed the declaration
+         *
+         * @param {Object} event - target: { machineid, revisionid }
+         */
+        onScrapDeclaration(event) {
+            if (Number(event.target.machineid) !== Number(this.element.getAttribute('machine-id'))) {
+                return;
+            }
+            if (event.target.revisionid) {
+                this._pendingRevisions.add(event.target.revisionid);
+                clearTimeout(this._declarationTimeoutId);
+                this._declarationTimeoutId = setTimeout(() => {
+                    this._clearPendingRevisions();
+                    this.switchToContext('Reload');
+                }, DECLARATION_TIMEOUT);
+            }
+            this.switchToContext('Reload');
+        }
+
+        /**
+         * Event bus callback triggered when a modification progresses:
+         * request the new count once the declarations are processed
+         *
+         * @param {Object} event - target: modification of x-modificationmanager
+         */
+        onModificationEvent(event) {
+            if ((event.target.pendingModifications !== 0)
+                || !this._pendingRevisions.delete(event.target.revisionid)) {
+                return;
+            }
+            if (this._pendingRevisions.size === 0) {
+                this._clearPendingRevisions();
+                this.switchToContext('Reload');
+            }
         }
 
         /**

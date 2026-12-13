@@ -13,6 +13,9 @@ import '@atsora/pomamo-web-service-simulation/scripts/ScrapCurrentShift';
 import '@atsora/pomamo-web-service-simulation/scripts/ScrapReasons';
 import '@atsora/pomamo-web-service-simulation/scripts/ScrapAt';
 import '@atsora/pomamo-web-service-simulation/scripts/GetMachine';
+// Loading dots after a declaration, until its revision is processed
+import 'x-modificationmanager/x-modificationmanager';
+import '@atsora/pomamo-web-service-simulation/scripts/GetPendingModificationsFromRevision';
 
 // Machine of the machine context, as x-machinetabnav does in the dashboards
 import * as eventBus from 'eventBus';

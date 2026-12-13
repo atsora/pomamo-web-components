@@ -244,6 +244,12 @@ import 'x-machinedisplay/x-machinedisplay';
     _saveSuccess(ajaxToken, data, machid) {
       console.log('_saveSuccess');
 
+      // Before the modification is recorded: x-scrapstatus then waits for the end of this revision
+      eventBus.EventBus.dispatchToAll('scrapDeclarationEvent', {
+        machineid: machid,
+        revisionid: (data && data.Revision) ? data.Revision.Id : undefined
+      });
+
       // Store modification (align with x-savereason)
       if (this._savedRangeString && data && data.Revision) {
         console.info('Scrap revision id=' + data.Revision.Id);
