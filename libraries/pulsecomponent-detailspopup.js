@@ -132,8 +132,14 @@ export var openDetails = function (component, fullRange, cellRange, evt) {
   });
 }
 
+let _popupBodyListenerAdded = false;
+
 /**
  * Open a popup with fillMethod
+ *
+ * @param {Function} fillMethod - function (popup) that fills the popup
+ * @param {Object} evt - click event, or { clientX, clientY, target }. target: element the popup
+ *   is opened from, to display it in front of its dialog
  */
 export var openGenericPopup = function (fillMethod, evt) {
   // Find or create the popup block
@@ -141,7 +147,16 @@ export var openGenericPopup = function (fillMethod, evt) {
   if (popup == null) {
     popup = document.createElement('div');
     popup.className = 'popup-block';
-    document.body.appendChild(popup);
+  }
+  // A modal <dialog> is in the top layer: whatever its z-index, a popup in <body>
+  // is behind it. Put the popup in the dialog it is opened from, if any.
+  let dialog = (evt.target && evt.target.closest) ? evt.target.closest('dialog') : null;
+  let popupParent = dialog || document.body;
+  if (popup.parentNode !== popupParent) {
+    popupParent.appendChild(popup);
+  }
+  if (!_popupBodyListenerAdded) { // Once: the popup is removed with its dialog, and created again
+    _popupBodyListenerAdded = true;
     // Delegated click on #pulse-inner -> fade out the popup
     document.body.addEventListener('click', function (e) {
       if (e.target && e.target.closest && e.target.closest('#pulse-inner')) {

@@ -244,7 +244,8 @@ import * as pulseDetailsPopup from 'pulsecomponent-detailspopup';
       // Event for position
       let event = {
         clientX: this.element.getAttribute('clientX'),
-        clientY: this.element.getAttribute('clientY')
+        clientY: this.element.getAttribute('clientY'),
+        target: this.element // To display the popup in front of the dialog, if any
       };
       pulseDetailsPopup.openGenericPopup((popup => fillMethod(popup, data)),
         event);
