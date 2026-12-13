@@ -62,16 +62,6 @@ import * as pulseComponent from 'pulsecomponent';
     initialize () {
       this.addClass('pulse-smalltext');
 
-      if (!this.element.hasAttribute('machine-id')) {
-        this.switchToKey('Error', () => this.displayError(this.getTranslation('error.selectMachine', 'Please select a machine')), () => this.removeError());
-        return;
-      }
-      if (!pulseUtility.isInteger(this.element.getAttribute('machine-id'))) {
-        console.error('invalid attribute machine-id in CurrentToolComponent.element');
-        this.switchToKey('Error', () => this.displayError(this.getTranslation('error.invalidMachineId', 'Invalid machine-id')), () => this.removeError());
-        return;
-      }
-
       // In case of clone, need to be empty :
       this.element.replaceChildren();
 

@@ -579,6 +579,7 @@ import { findWorkInfoDocItems, updateWorkInfoDocs, appendWorkInfoDocsToCell } fr
       if (divfilter) divfilter.style.display = 'none';
 
       this._table = this.element.querySelector('.workinfoslotlist div.workinfoslotlist-data');
+      if (!this._table) return; // Error in initialize, before the creation of the content
       this._table.replaceChildren();
       this._table.classList.remove('workinfoslotlist-table');
       this._table.classList.remove('pulse-selection-table-container');
