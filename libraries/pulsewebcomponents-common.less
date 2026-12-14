@@ -973,7 +973,7 @@ svg {
     visibility: visible;
     display: inline-block;
     //background: @error_main_color; -> gray ?
-    color: @warn_main_color; // @error_contrasted_color;
+    color: @color_text_orange; // @error_contrasted_color;
     // KEEP VISIBLE : .pulse-cellbar-current-data .pulse-cellbar-past-data
   }
 }
@@ -983,7 +983,7 @@ svg {
     visibility: visible;
     display: inline-block;
     //background: @warn_main_color; -> gray ?
-    color: @warn_main_color; // @warn_contrasted_color;
+    color: @color_text_orange; // @warn_contrasted_color;
     // KEEP VISIBLE : .pulse-cellbar-current-data .pulse-cellbar-past-data
   }
 }
@@ -993,7 +993,7 @@ svg {
     visibility: visible;
     display: inline-block;
     //background: @warn_main_color; -> gray ?
-    color: @warn_main_color; // @warn_contrasted_color;
+    color: @color_text_orange; // @warn_contrasted_color;
     // KEEP VISIBLE : .pulse-cellbar-current-data .pulse-cellbar-past-data
   }
 }
@@ -1037,27 +1037,27 @@ svg {
 // Error / Warning : Detail -> colored display
 .pulse-component-error.pulse-details {
   .pulse-message {
-    color: @warn_main_color;
+    color: @color_text_orange;
     // @error_main_color;
   }
 }
 
 .pulse-component-warning.pulse-details {
   .pulse-message {
-    color: @warn_main_color;
+    color: @color_text_orange;
   }
 }
 
 .pulsecomponent-context-Stop.pulse-details {
   .pulse-message {
-    color: @warn_main_color;
+    color: @color_text_orange;
   }
 }
 
 // Error / Warning : Text -> colored display
 .pulse-component-error.pulse-text {
   .pulse-message {
-    color: @warn_main_color;
+    color: @color_text_orange;
     // @error_main_color;
   }
 
@@ -1070,7 +1070,7 @@ svg {
 
 .pulse-component-warning.pulse-text {
   .pulse-message {
-    color: @warn_main_color;
+    color: @color_text_orange;
   }
 
   .pulse-cellbar-main {
@@ -1082,7 +1082,7 @@ svg {
 
 .pulsecomponent-context-Stop.pulse-text {
   .pulse-message {
-    color: @warn_main_color;
+    color: @color_text_orange;
   }
 
   .pulse-cellbar-main {
@@ -1094,11 +1094,11 @@ svg {
 
 // machinedisplay (maybe we should create a message...)
 x-machinedisplay.pulse-component-error {
-  color: @warn_main_color; // @error_main_color;
+  color: @color_text_orange; // @error_main_color;
 }
 
 x-machinedisplay.pulse-component-warning {
-  color: @warn_main_color;
+  color: @color_text_orange;
 }
 
 // LastXXX bars

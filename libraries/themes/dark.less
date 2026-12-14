@@ -35,13 +35,19 @@
 @color_white: #dfdfdf;
 @color_purple: rgb(189, 77, 129);
 
+// Text in a status color: the colors above are for the fills (charts, lights) and may be too pale for a text
+@color_text_red: @color_red;
+@color_text_orange: @color_orange;
+@color_text_green: @color_green;
+
 /******************
 * RELATIVE COLORS *
 ******************/
 
 // Containers
 @color_window_border: #3f3f46;
-@color_window_border_light: lighten(@color_window_border, 15%);
+@color_window_border_light: lighten(@color_window_border, 15%); // separators
+@color_window_border_hover: @color_window_border_light; // border of a hovered control, more visible than @color_window_border
 @color_window_alternate_border: darken(@color_window_alternate, 10%);
 @color_window_hover: lighten(@color_window, 5%);
 @box_color: @color_background;
