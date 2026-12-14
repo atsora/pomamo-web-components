@@ -327,7 +327,12 @@ import 'x-scrapclassification/x-scrapclassification';
          * @returns {string} URL
          */
         getShortUrl() {
-            return 'Scrap/CurrentShift?MachineId=' + this.element.getAttribute('machine-id');
+            let url = 'Scrap/CurrentShift?MachineId=' + this.element.getAttribute('machine-id');
+            if (this.stateContext == 'Reload') {
+                // The cache of the web service is cleared only a moment after the declaration is processed
+                url += '&Cache=No';
+            }
+            return url;
         }
 
         /**
@@ -348,8 +353,10 @@ import 'x-scrapclassification/x-scrapclassification';
          * cycles of the current period of Scrap/At/Get (the latest cycles).
          * When the answer is not known (error), the button is highlighted:
          * a declaration may be needed.
+         *
+         * @param {boolean} [noCache] - true not to get an answer the web service cached before a declaration
          */
-        _checkNewCycles() {
+        _checkNewCycles(noCache = false) {
             if (this._newCyclesRequestRunning) {
                 return;
             }
@@ -358,7 +365,8 @@ import 'x-scrapclassification/x-scrapclassification';
                 return;
             }
             // path ends with '/', as in x-savescrapreason
-            let url = this.getConfigOrAttribute('path', '') + 'Scrap/At/Get?MachineId=' + machineId;
+            let url = this.getConfigOrAttribute('path', '') + 'Scrap/At/Get?MachineId=' + machineId
+                + (noCache ? '&Cache=No' : '');
             let apply = (todo) => {
                 this._newCyclesRequestRunning = false;
                 // Answer for a previous machine, or no count any more
@@ -380,7 +388,7 @@ import 'x-scrapclassification/x-scrapclassification';
          * check again whether a declaration is still needed
          */
         onScrapDeclarationClosed() {
-            this._checkNewCycles();
+            this._checkNewCycles(true);
         }
 
         /**
