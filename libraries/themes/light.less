@@ -14,7 +14,7 @@
 * MAIN COLORS *
 **************/
 
-@color_background: #f4f4f5;
+@color_background: #ffffff;
 @color_background_alternate: #E4E4E7;
 @color_window: #fafafa;
 @color_window_alternate: @color_background_alternate;
@@ -37,7 +37,7 @@
 
 // Text in a status color: the colors above are for the fills (charts, lights) and may be too pale for a text
 @color_text_red: #b91c1c;
-@color_text_orange: #c2410c;
+@color_text_orange: #b83c0a;
 @color_text_green: #15803d;
 
 
@@ -46,11 +46,17 @@
 ******************/
 
 // Windows
-@color_window_border: rgb(212, 212, 216);
-@color_window_border_light: @color_window_border; // separators
+@color_window_border: #a1a1aa;
+@color_window_border_light: #d4d4d8; // separators
 @color_window_border_hover: #71717a; // border of a hovered control, more visible than @color_window_border
 @color_window_alternate_border: darken(@color_window_alternate, 10%);
 @color_window_hover: darken(@color_window, 5%);
+@color_page: #ececef; // main area of a page, behind the tiles
+@color_muted_background: #d4d4d8; // disabled button, small label
+@clickable_hover_color: @color_background_alternate; // background of a clickable text under the mouse
+@icon_hover_color: @color_background_alternate; // background of an icon button under the mouse
+@donut_ring_color: @color_background_alternate; // empty part of a donut
+@progress_ring_color: @color_background_alternate; // empty part of the ring of a cycle
 @box_color: @color_background;
 @box_text_color: @color_text_alternate;
 @box_text_color_transparent: rgba(2, 2, 2, 0.3); // @color_text_alternate + opacity
@@ -61,7 +67,7 @@
 @input_background_color: #ffffff;
 @input_color: @color_text;
 @input_color_bold: @color_text; // input text color for bold buttons
-@input_border_color: @color_window_border;
+@input_border_color: #85858f;
 @input_background_color_hover: darken(@input_background_color, 10%);
 @input_background_color_highlight: darken(@input_background_color, 10%); // Button bk when text is highlighted
 @input_text_shadow_color: @color_window;

@@ -50,6 +50,12 @@
 @color_window_border_hover: @color_window_border_light; // border of a hovered control, more visible than @color_window_border
 @color_window_alternate_border: darken(@color_window_alternate, 10%);
 @color_window_hover: lighten(@color_window, 5%);
+@color_page: @color_window; // main area of a page, behind the tiles
+@color_muted_background: @color_window_border; // disabled button, small label
+@clickable_hover_color: lighten(@color_background_alternate, 10%); // background of a clickable text under the mouse
+@icon_hover_color: lighten(@color_background_alternate, 15%); // background of an icon button under the mouse
+@donut_ring_color: lighten(@color_background_alternate, 15%); // empty part of a donut
+@progress_ring_color: lighten(@color_background_alternate, 35%); // empty part of the ring of a cycle
 @box_color: @color_background;
 @box_text_color: @color_text;
 @box_text_color_transparent: rgba(223, 223, 223, 0.3); // @color_text + opacity
