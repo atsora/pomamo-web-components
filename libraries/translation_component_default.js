@@ -526,21 +526,12 @@ ATSORA_LOCALE_COMPONENT_CATALOG.default = {
   validatetoken: {
     noRoleDefined: 'No role defined for this login. Please, change configuration.'
   },
-  workexplorer: {
-    checkLimits: 'Check limits',
-    fillMandatoryField: 'Fill mandatory field !',
-    reload: 'Reload',
-    saveNew: 'Save New'
-  },
   workinfoslotlist: {
     noOperation: 'No Operation',
     missingOperation: 'Missing Operation',
     missing: 'Missing',
     headerTimeRange: '1. Time range',
     headerWorkInformations: '2. Work informations periods'
-  },
-  workselection: {
-    searchPlaceholder: 'Search...'
   }
 };
 
@@ -1060,21 +1051,12 @@ ATSORA_LOCALE_COMPONENT_CATALOG.fr = {
   validatetoken: {
     noRoleDefined: "Aucun rôle défini pour cet identifiant. Prière de modifier la configuration."
   },
-  workexplorer: {
-    checkLimits: 'Vérifiez les limites',
-    fillMandatoryField: 'Prière de remplir le champ obligatoire !',
-    reload: 'Recharger',
-    saveNew: 'Enregistrer nouveau'
-  },
   workinfoslotlist: {
     noOperation: "Pas d'opération",
     missingOperation: 'Opération manquante',
     missing: 'Manquant',
     headerTimeRange: '1. Plage horaire',
     headerWorkInformations: "2. Périodes d'informations de travail"
-  },
-  workselection: {
-    searchPlaceholder: 'Rechercher…'
   }
 };
 
@@ -1593,21 +1575,12 @@ ATSORA_LOCALE_COMPONENT_CATALOG.de = {
   validatetoken: {
     noRoleDefined: 'Für diese Anmeldung ist keine Rolle definiert. Bitte die Konfiguration ändern.'
   },
-  workexplorer: {
-    checkLimits: 'Grenzwerte prüfen',
-    fillMandatoryField: 'Bitte das Pflichtfeld ausfüllen !',
-    reload: 'Neu laden',
-    saveNew: 'Neu speichern'
-  },
   workinfoslotlist: {
     noOperation: 'Kein Vorgang',
     missingOperation: 'Vorgang fehlt',
     missing: 'Fehlt',
     headerTimeRange: '1. Zeitraum',
     headerWorkInformations: '2. Zeiträume der Arbeitsinformationen'
-  },
-  workselection: {
-    searchPlaceholder: 'Suche…'
   }
 };
 
@@ -2126,21 +2099,12 @@ ATSORA_LOCALE_COMPONENT_CATALOG.ja = {
   validatetoken: {
     noRoleDefined: 'このログインにはロールが定義されていません。設定を変更してください。'
   },
-  workexplorer: {
-    checkLimits: '制限を確認',
-    fillMandatoryField: '必須項目を入力してください',
-    reload: '再読み込み',
-    saveNew: '新規保存'
-  },
   workinfoslotlist: {
     noOperation: '工程なし',
     missingOperation: '工程がありません',
     missing: 'なし',
     headerTimeRange: '1. 時間範囲',
     headerWorkInformations: '2. 作業情報の期間'
-  },
-  workselection: {
-    searchPlaceholder: '検索…'
   }
 };
 

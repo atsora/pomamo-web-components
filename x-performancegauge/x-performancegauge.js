@@ -154,7 +154,7 @@ import * as eventBus from 'eventBus';
    *
    * Fetches `UtilizationTarget/Get?MachineId=<id>` once per `machine-id`
    * change to obtain the target percentage, then polls
-   * `MachineUtilization?MachineId=<id>&Range=<range>` (interval =
+   * `Utilization/Get?MachineId=<id>&Range=<range>` (interval =
    * `refreshingRate.currentRefreshSeconds`). Renders a circular gauge via
    * `createCircularGauge()` with a red→orange→yellow→green gradient split
    * at the target, overlaid by an arc representing the current utilization.
