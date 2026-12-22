@@ -617,6 +617,16 @@ import 'x-datetimepicker/x-datetimepicker';
       return true;
     }
 
+    // The date pickers read the attribute 'disabled', not the property
+    _setDisabled (picker, disabled) {
+      if (disabled) {
+        picker.setAttribute('disabled', 'true');
+      }
+      else {
+        picker.removeAttribute('disabled');
+      }
+    }
+
     _showHide (rangeType) {
 
       if (rangeType == 'past') {
@@ -639,8 +649,7 @@ import 'x-datetimepicker/x-datetimepicker';
         case ('since'): {
           // only from visible + enabled
           //this._minDTP.style.display = '';
-          //this._minDTP.disabled = false;
-          this._minDTP.disabled = false;
+          this._setDisabled(this._minDTP, false);
 
           this._maxDTP.style.display = 'none';
         } break;
@@ -648,10 +657,8 @@ import 'x-datetimepicker/x-datetimepicker';
           // visible + enabled
           this._maxDTP.style.display = '';
 
-          //this._minDTP.disabled = false;
-          this._minDTP.disabled = false;
-          this._maxDTP.disabled = false;
-          //this._maxDTP.disabled = false;
+          this._setDisabled(this._minDTP, false);
+          this._setDisabled(this._maxDTP, false);
         } break;
         case ('current'):
         case ('past'):
@@ -660,10 +667,8 @@ import 'x-datetimepicker/x-datetimepicker';
             // visible + disabled
             this._maxDTP.style.display = '';
 
-            this._minDTP.disabled = true;
-            this._maxDTP.disabled = true;
-            //this._minDTP.disabled = true;
-            //this._maxDTP.disabled = true;
+            this._setDisabled(this._minDTP, true);
+            this._setDisabled(this._maxDTP, true);
           } break;
         }
       }

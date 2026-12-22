@@ -237,14 +237,14 @@ import 'x-datetimepicker/x-datetimepicker';
 
     displayError (message) {
       // Disable
-      this._dateTimePicker.disabled = true;
+      this._dateTimePicker.setAttribute('disabled', 'true'); // it reads the attribute, not the property
       this._milestonesInput.disabled = true;
       this._button.disabled = true;
     }
 
     removeError () {
       // Enable
-      this._dateTimePicker.disabled = false;
+      this._dateTimePicker.removeAttribute('disabled');
       this._milestonesInput.disabled = false;
       this._button.disabled = false;
     }
