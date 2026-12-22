@@ -185,7 +185,7 @@ import * as eventBus from 'eventBus';
     _translateSecondsToTextAndDisplay (seconds) {
       if (Math.abs(seconds) < 60) {
         let text = seconds + 's';
-        this.element.querySelector('.time-in-pie').text(text);
+        this.element.querySelector('.time-in-pie').textContent = text;
       }
       else { // HH:mm display
         let mins = Math.abs(seconds) / 60; // Should be enough
@@ -197,7 +197,7 @@ import * as eventBus from 'eventBus';
         mins = mins % 60;
 
         let text = ((seconds >= 0) ? '' : '-') + hours + ':' + (mins > 9 ? '' + mins : '0' + mins);
-        this.element.querySelector('.time-in-pie').text(text);
+        this.element.querySelector('.time-in-pie').textContent = text;
       }
     }
 
@@ -1050,30 +1050,26 @@ import * as eventBus from 'eventBus';
                     globalMachining = true;
                   /*else
                     oneNotMachining = true;*/
-                  if (seq.EndPercent <= this._animationEndPercent) {
-                    if (this._completion < 1) { // else division by 0
-                      if (this._animationEndPercent < this._completion) { // Animation positive uniquement
-                        this._animationEndPercent = this._completion; // Enables display of overall completion
-                      }
-                      else {
-                        this._animationEndPercent = seq.EndPercent;
+                  // A sequence that ends before the completion is already passed (e.g. a machine module
+                  // with a shorter program): it must not stop the progress
+                  if (this._completion < seq.EndPercent
+                    && seq.EndPercent <= this._animationEndPercent) {
+                    this._animationEndPercent = seq.EndPercent;
 
-                        let dataDate = new Date(this._data.DataTime);
-                        //if (this._animationEndServerDateTime >= dataDate) { // Managed in adjusted completion
-                        let operationEndDate = new Date(this._data.EstimatedOperationEndDateTime);
-                        this._animationEndServerDateTime = new Date(
-                          operationEndDate.getTime()
-                          - ((operationEndDate.getTime() - dataDate.getTime()
-                            * (1 - this._animationEndPercent)
-                            / (1 - this._completion)))
-                        );
+                    let dataDate = new Date(this._data.DataTime);
+                    //if (this._animationEndServerDateTime >= dataDate) { // Managed in adjusted completion
+                    let operationEndDate = new Date(this._data.EstimatedOperationEndDateTime);
+                    this._animationEndServerDateTime = new Date(
+                      operationEndDate.getTime()
+                      - (operationEndDate.getTime() - dataDate.getTime())
+                        * (1 - this._animationEndPercent)
+                        / (1 - this._completion)
+                    );
 
-                        console.log('OperationProgressPie(' + this.element.getAttribute('machine-id')
-                          + '): animation overload until seq end (x modules) = '
-                          + this._animationEndPercent
-                          + ' until ' + this._animationEndServerDateTime.toISOString());
-                      }
-                    }
+                    console.log('OperationProgressPie(' + this.element.getAttribute('machine-id')
+                      + '): animation overload until seq end (x modules) = '
+                      + this._animationEndPercent
+                      + ' until ' + this._animationEndServerDateTime.toISOString());
                   }
                 }
               } // End for seq
