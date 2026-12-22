@@ -91,7 +91,7 @@ import * as pulseUtility from 'pulseUtility';
           break;
         case 'novaluetext':
           if (this._inputNullable) {
-            this._inputNullableText.html(newVal); // OK
+            this._inputNullableText.innerHTML = newVal;
           }
           break;
         case 'showseconds':

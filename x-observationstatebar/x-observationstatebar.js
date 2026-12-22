@@ -127,7 +127,7 @@ import 'x-revisionprogress/x-revisionprogress';
       // Resize content
       let c = this.content;
       if (typeof c !== 'undefined') {
-        c.height(this._height);
+        c.style.height = this._height + 'px';
       }
     }
 

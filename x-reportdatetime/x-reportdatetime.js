@@ -678,7 +678,7 @@ import 'x-datetimepicker/x-datetimepicker';
      *  return true if something is done, false if _runAjaxWhenIsVisible should be called
      */
     _runAlternateGetData () {
-      let rangeType = this._typeSelectCB[0].options[this._typeSelectCB[0].selectedIndex].value;
+      let rangeType = this._typeSelectCB.options[this._typeSelectCB.selectedIndex].value;
       this._showHide(rangeType); // Always here
 
       if (rangeType == 'explicit' || rangeType == 'since') {
@@ -694,14 +694,14 @@ import 'x-datetimepicker/x-datetimepicker';
     }
 
     getShortUrl () {
-      let rangeType = this._typeSelectCB[0].options[this._typeSelectCB[0].selectedIndex].value;
+      let rangeType = this._typeSelectCB.options[this._typeSelectCB.selectedIndex].value;
       if (rangeType == 'past') {
         let number = this._pastNb.value;
-        let unit = this._pastUnitCB[0].options[this._pastUnitCB[0].selectedIndex].value;
+        let unit = this._pastUnitCB.options[this._pastUnitCB.selectedIndex].value;
         return 'Time/PastRange/' + number + '_' + unit;
       }
       else {
-        let crt = this._currentCB[0].options[this._currentCB[0].selectedIndex].value;
+        let crt = this._currentCB.options[this._currentCB.selectedIndex].value;
         return 'Time/CurrentRange/' + crt;
       }
     }

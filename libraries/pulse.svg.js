@@ -881,8 +881,13 @@ export function createBarChart (parent, svgClass, chartData, options) {
   var chartHeight = 240; //600;
 
   // Adapt size to parent's
-  let pWidth = parent.width();
-  let pHeight = parent.height();
+  let parentEl = (typeof parent === 'string') ? document.querySelector(parent) : parent;
+  if (parentEl == null) return;
+  let parentStyle = window.getComputedStyle(parentEl); // Content size: without the padding
+  let pWidth = parentEl.clientWidth
+    - parseFloat(parentStyle.paddingLeft) - parseFloat(parentStyle.paddingRight);
+  let pHeight = parentEl.clientHeight
+    - parseFloat(parentStyle.paddingTop) - parseFloat(parentStyle.paddingBottom);
   if (chartWidth < pWidth) {
     chartWidth = pWidth;
   }
@@ -895,7 +900,7 @@ export function createBarChart (parent, svgClass, chartData, options) {
   chartHeight -= 2 * chartMargin;
 
   // Create BAR chart
-  let svg = d3.selectAll(parent.toArray()).append('svg')
+  let svg = d3.select(parentEl).append('svg')
     .attr('class', svgClass);
   svg.attr('viewBox', '0 0 '
     + (chartWidth + 2 * chartMargin) // viewBoxWidth

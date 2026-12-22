@@ -79,10 +79,10 @@ import * as pulseComponent from 'pulsecomponent';
           // Show seconds or not
           if (this.isInitialized()) {
             if (this.element.hasAttribute('showseconds')) {
-              this._timeInput[0].setAttribute('step', 1); // 1 sec == show sec
+              this._timeInput.setAttribute('step', 1); // 1 sec == show sec
             }
             else {
-              this._timeInput[0].setAttribute('step', 60); // 1 min
+              this._timeInput.setAttribute('step', 60); // 1 min
             }
           }
           break;
@@ -108,10 +108,10 @@ import * as pulseComponent from 'pulsecomponent';
 
       // With or without seconds
       if (this.element.hasAttribute('showseconds')) {
-        this._timeInput[0].setAttribute('step', 1); // 1 sec == show sec
+        this._timeInput.setAttribute('step', 1); // 1 sec == show sec
       }
       else {
-        this._timeInput[0].setAttribute('step', 60); // 1 min
+        this._timeInput.setAttribute('step', 60); // 1 min
       }
 
       // Fill Time
