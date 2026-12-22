@@ -35,3 +35,4 @@ import 'x-freetext/x-freetext';
 import 'x-reportdatetime/x-reportdatetime';
 import 'x-datetimepicker/x-datetimepicker';
 import 'x-datepicker/x-datepicker';
+import 'x-timepicker/x-timepicker';
