@@ -1,0 +1,30 @@
+<!--
+Copyright (C) 2026 Atsora Solutions
+
+SPDX-License-Identifier: Apache-2.0
+-->
+
+<div class="attributes">
+  <div class="demo-sub-title attribute-title">Attributes</div>
+  <div class="demo-sub-content attribute-content">
+    <div class="attribute-name required string"><code>value-type</code></div>
+    <div class="attribute-description"><code>name</code>, <code>operation</code> (work informations, as in the page running),
+      <code>production</code> (parts done / goal now of the current shift), <code>oee</code>, <code>ooe</code>, <code>teep</code> (current shift),
+      <code>reason</code>, <code>stopduration</code>, <code>nextstop</code>, <code>alarm</code> or <code>tools</code> (expired or about to expire).</div>
+
+    <div class="attribute-name required number"><code>machine-id</code></div>
+    <div class="attribute-description">Id of the machine. Required if there is no <code>group</code>.</div>
+
+    <div class="attribute-name optional string"><code>group</code></div>
+    <div class="attribute-description">Id of a group of machines, for <code>name</code>, <code>operation</code>, <code>production</code>, <code>oee</code>, <code>ooe</code> and <code>teep</code>.</div>
+
+    <div class="attribute-name config optional number"><code>thresholdtargetproduction</code>, <code>thresholdredproduction</code>, <code>thresholdtargetoee</code>, <code>thresholdredoee</code>...</div>
+    <div class="attribute-description">Color thresholds in %, the same as x-production and x-oeegauge.</div>
+
+    <div class="attribute-name config optional number"><code>threshold1</code>, <code>threshold2</code></div>
+    <div class="attribute-description">Color thresholds of <code>nextstop</code>, in seconds (defaults: 600 / 180).</div>
+
+    <div class="attribute-name config optional string"><code>path</code></div>
+    <div class="attribute-description">REST base path. Read from configuration when not provided.</div>
+  </div>
+</div>

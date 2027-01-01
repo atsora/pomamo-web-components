@@ -1,0 +1,117 @@
+<!--
+Copyright (C) 2026 Atsora Solutions
+
+SPDX-License-Identifier: Apache-2.0
+-->
+
+<style>
+  .value-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    margin-bottom: 0.75em;
+  }
+  .value-wrapper {
+    width: 8em;
+    height: 3em;
+    border: 1px dashed #555;
+  }
+</style>
+
+<div class="static-tests">
+  <h3>Machine 1: name, operation, production, oee, ooe, teep, reason, stopduration, nextstop, alarm, tools</h3>
+  <div class="value-row">
+    <div class="value-wrapper" title="name"><x-machinevalue machine-id="1" value-type="name" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="operation"><x-machinevalue machine-id="1" value-type="operation" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="production"><x-machinevalue machine-id="1" value-type="production" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="oee"><x-machinevalue machine-id="1" value-type="oee" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="ooe"><x-machinevalue machine-id="1" value-type="ooe" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="teep"><x-machinevalue machine-id="1" value-type="teep" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="reason"><x-machinevalue machine-id="1" value-type="reason" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="stopduration"><x-machinevalue machine-id="1" value-type="stopduration" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="nextstop"><x-machinevalue machine-id="1" value-type="nextstop" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="alarm"><x-machinevalue machine-id="1" value-type="alarm" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="tools"><x-machinevalue machine-id="1" value-type="tools" path="http://localhost:8082/"></x-machinevalue></div>
+  </div>
+
+  <h3>Machine 2: name, operation, production, oee, ooe, teep, reason, stopduration, nextstop, alarm, tools</h3>
+  <div class="value-row">
+    <div class="value-wrapper" title="name"><x-machinevalue machine-id="2" value-type="name" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="operation"><x-machinevalue machine-id="2" value-type="operation" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="production"><x-machinevalue machine-id="2" value-type="production" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="oee"><x-machinevalue machine-id="2" value-type="oee" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="ooe"><x-machinevalue machine-id="2" value-type="ooe" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="teep"><x-machinevalue machine-id="2" value-type="teep" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="reason"><x-machinevalue machine-id="2" value-type="reason" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="stopduration"><x-machinevalue machine-id="2" value-type="stopduration" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="nextstop"><x-machinevalue machine-id="2" value-type="nextstop" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="alarm"><x-machinevalue machine-id="2" value-type="alarm" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="tools"><x-machinevalue machine-id="2" value-type="tools" path="http://localhost:8082/"></x-machinevalue></div>
+  </div>
+
+  <h3>Machine 3: name, operation, production, oee, ooe, teep, reason, stopduration, nextstop, alarm, tools</h3>
+  <div class="value-row">
+    <div class="value-wrapper" title="name"><x-machinevalue machine-id="3" value-type="name" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="operation"><x-machinevalue machine-id="3" value-type="operation" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="production"><x-machinevalue machine-id="3" value-type="production" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="oee"><x-machinevalue machine-id="3" value-type="oee" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="ooe"><x-machinevalue machine-id="3" value-type="ooe" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="teep"><x-machinevalue machine-id="3" value-type="teep" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="reason"><x-machinevalue machine-id="3" value-type="reason" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="stopduration"><x-machinevalue machine-id="3" value-type="stopduration" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="nextstop"><x-machinevalue machine-id="3" value-type="nextstop" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="alarm"><x-machinevalue machine-id="3" value-type="alarm" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="tools"><x-machinevalue machine-id="3" value-type="tools" path="http://localhost:8082/"></x-machinevalue></div>
+  </div>
+
+  <h3>Machine 4: name, operation, production, oee, ooe, teep, reason, stopduration, nextstop, alarm, tools</h3>
+  <div class="value-row">
+    <div class="value-wrapper" title="name"><x-machinevalue machine-id="4" value-type="name" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="operation"><x-machinevalue machine-id="4" value-type="operation" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="production"><x-machinevalue machine-id="4" value-type="production" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="oee"><x-machinevalue machine-id="4" value-type="oee" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="ooe"><x-machinevalue machine-id="4" value-type="ooe" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="teep"><x-machinevalue machine-id="4" value-type="teep" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="reason"><x-machinevalue machine-id="4" value-type="reason" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="stopduration"><x-machinevalue machine-id="4" value-type="stopduration" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="nextstop"><x-machinevalue machine-id="4" value-type="nextstop" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="alarm"><x-machinevalue machine-id="4" value-type="alarm" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="tools"><x-machinevalue machine-id="4" value-type="tools" path="http://localhost:8082/"></x-machinevalue></div>
+  </div>
+
+  <h3>Group 101 (milling cell): name, production, oee, ooe, teep</h3>
+  <div class="value-row">
+    <div class="value-wrapper" title="name"><x-machinevalue group="101" value-type="name" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="production"><x-machinevalue group="101" value-type="production" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="oee"><x-machinevalue group="101" value-type="oee" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="ooe"><x-machinevalue group="101" value-type="ooe" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="teep"><x-machinevalue group="101" value-type="teep" path="http://localhost:8082/"></x-machinevalue></div>
+  </div>
+
+  <h3>Error, slow, empty <small>(machine-id=999, 998, 997)</small></h3>
+  <div class="value-row">
+    <div class="value-wrapper" title="production"><x-machinevalue machine-id="999" value-type="production" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="oee"><x-machinevalue machine-id="999" value-type="oee" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="reason"><x-machinevalue machine-id="999" value-type="reason" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="tools"><x-machinevalue machine-id="999" value-type="tools" path="http://localhost:8082/"></x-machinevalue></div>
+  </div>
+  <div class="value-row">
+    <div class="value-wrapper" title="production"><x-machinevalue machine-id="998" value-type="production" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="oee"><x-machinevalue machine-id="998" value-type="oee" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="reason"><x-machinevalue machine-id="998" value-type="reason" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="tools"><x-machinevalue machine-id="998" value-type="tools" path="http://localhost:8082/"></x-machinevalue></div>
+  </div>
+  <div class="value-row">
+    <div class="value-wrapper" title="production"><x-machinevalue machine-id="997" value-type="production" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="oee"><x-machinevalue machine-id="997" value-type="oee" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="reason"><x-machinevalue machine-id="997" value-type="reason" path="http://localhost:8082/"></x-machinevalue></div>
+    <div class="value-wrapper" title="tools"><x-machinevalue machine-id="997" value-type="tools" path="http://localhost:8082/"></x-machinevalue></div>
+  </div>
+
+  <h3>In a SVG: the font size follows the units of the drawing</h3>
+  <svg viewBox="0 0 64 16" width="640" height="160">
+    <rect width="64" height="16" fill="#f5f5f5"></rect>
+    <foreignObject x="2" y="2" width="28" height="12"><x-machinevalue class="svg-embedded" machine-id="1" value-type="operation" path="http://localhost:8082/"></x-machinevalue></foreignObject>
+    <foreignObject x="34" y="5" width="28" height="6"><x-machinevalue class="svg-embedded" machine-id="1" value-type="production" path="http://localhost:8082/"></x-machinevalue></foreignObject>
+  </svg>
+</div>
