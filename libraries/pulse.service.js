@@ -178,7 +178,8 @@ function _buildPostInit (jsonData, withToken, contentType) {
     // legacy file). The GraphQL services need 'application/json' instead: with
     // 'text/plain', /optasks answers 404 and /graphql a CSRF error.
     headers: { 'Content-Type': contentType || 'text/plain' },
-    body: JSON.stringify(jsonData)
+    // A Blob is a file, sent as it is
+    body: (jsonData instanceof Blob) ? jsonData : JSON.stringify(jsonData)
   };
   if (withToken) {
     init.headers['Authorization'] = 'Bearer ' + pulseLogin.getAccessToken();

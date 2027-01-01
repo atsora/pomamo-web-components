@@ -648,9 +648,10 @@ export function createLineOnGauge (xMiddle, yMiddle, middleRadius, externRadius,
  * The original background-image is removed and the inline svg is inserted in the element
  * @param {string} selector
  * @param {function} callbackAfterInline (can be undefined)
+ * @param {{revalidate: boolean}} options (can be undefined) - revalidate: do not use the cache of the browser
  */
 // target: string selector OR Element OR NodeList/Array of Elements
-export var inlineBackgroundSvg = function (target, callbackAfterInline) {
+export var inlineBackgroundSvg = function (target, callbackAfterInline, options) {
   if (typeof SVGRect == 'undefined' || target == null) return;
 
   function resolveElements (t) {
@@ -691,6 +692,10 @@ export var inlineBackgroundSvg = function (target, callbackAfterInline) {
       }
     };
     ajaxReq.open('GET', src, true);
+    if (options && options.revalidate) {
+      // The file may have changed: ask the server, whatever the browser has in its cache
+      ajaxReq.setRequestHeader('Cache-Control', 'no-cache');
+    }
     ajaxReq.send();
   }
   checkBackgroundImage(target);
